@@ -1,0 +1,226 @@
+/* ===================================================================
+   THE ARCHIVE DESK — design system for the Document RAG Chatbot
+   Concept: a researcher's desk. Uploaded files are shelved evidence,
+   retrieved chunks are stamped index cards, and every answer carries
+   a visible paper trail back to its source.
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --ink:        #12161C;   /* app background */
+  --ink-raised: #1A2029;   /* panels on top of ink */
+  --paper:      #EDE6D6;   /* index-card / evidence surface */
+  --paper-dim:  #DED4BC;   /* secondary paper surface */
+  --text-light: #E9E5D8;   /* body text on ink */
+  --text-dim:   #9BA3AE;   /* muted text on ink */
+  --text-paper: #22201B;   /* text on paper cards */
+  --ink-blue:   #3D5A80;   /* links, active states, user bubble */
+  --moss:       #5C7A5E;   /* verified / high confidence */
+  --amber:      #C99A3A;   /* uncertain / medium confidence */
+  --rust:       #9C4A3B;   /* unsupported / low confidence */
+  --rule:       #2A313C;   /* hairline dividers on ink */
+  --radius:     3px;
+}
+
+html, body, [class*="css"] {
+  background-color: var(--ink) !important;
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---- Layout shell -------------------------------------------------- */
+.main .block-container {
+  padding-top: 2rem;
+  max-width: 900px;
+}
+
+/* ---- Headers: display serif, wide tracking on eyebrows ------------- */
+h1, h2, h3, .archive-title {
+  font-family: 'Spectral', serif;
+  font-weight: 600;
+  color: var(--text-light);
+  letter-spacing: -0.01em;
+}
+
+.archive-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+/* ---- Sidebar: "the shelf" ------------------------------------------ */
+section[data-testid="stSidebar"] {
+  background-color: var(--ink-raised);
+  border-right: 1px solid var(--rule);
+}
+section[data-testid="stSidebar"] .archive-eyebrow { color: var(--text-dim); }
+
+.shelf-card {
+  background: var(--ink);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink-blue);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.7rem;
+  margin-bottom: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.shelf-card span.doc-meta { color: var(--text-dim); font-size: 0.7rem; }
+
+/* ---- Chat bubbles: "the case file" ---------------------------------- */
+.msg-row { display: flex; margin-bottom: 1.1rem; }
+.msg-row.user { justify-content: flex-end; }
+.msg-row.assistant { justify-content: flex-start; }
+
+.bubble {
+  max-width: 78%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  line-height: 1.5;
+  font-size: 0.94rem;
+}
+.bubble.user {
+  background: var(--ink-blue);
+  color: #F1F3F6;
+  border-top-right-radius: 0;
+}
+.bubble.assistant {
+  background: var(--paper);
+  color: var(--text-paper);
+  border-top-left-radius: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---- Confidence stamp: the signature element ------------------------ */
+.stamp-row { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.55rem; }
+
+.stamp {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 2px;
+  border: 1.5px solid currentColor;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+.stamp.verified   { color: var(--moss); }
+.stamp.uncertain  { color: var(--amber); }
+.stamp.unsupported{ color: var(--rust); }
+
+.retrieval-score {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+/* ---- Evidence panel ----------------------------------------------- */
+
+.evidence-card {
+    background: var(--paper-dim);
+    color: var(--text-paper);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.8rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    border-left: 3px solid var(--ink-blue);
+}
+
+.evidence-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+}
+
+.chunk-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--ink-blue);
+    letter-spacing: 0.08em;
+}
+
+.evidence-card .src-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: #666157;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 55%;
+}
+
+.evidence-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--text-paper);
+
+    max-height: 110px;
+    overflow: hidden;
+}
+
+.evidence-score {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: #666157;
+}
+
+.evidence-bar-track {
+    width: 100%;
+    height: 3px;
+    background: #C9BEA2;
+    border-radius: 2px;
+    margin-top: 0.3rem;
+}
+
+.evidence-bar-fill {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--ink-blue);
+}
+/* ---- Streamlit widget overrides -------------------------------------- */
+.stChatInput textarea, .stTextInput input {
+  background-color: var(--ink-raised) !important;
+  color: var(--text-light) !important;
+  border: 1px solid var(--rule) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.stButton button {
+  background-color: var(--ink-blue);
+  color: #F1F3F6;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+.stButton button:hover { background-color: #4A6C96; }
+
+.streamlit-expanderHeader {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 0.78rem !important;
+  color: var(--text-dim) !important;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 4px; }
